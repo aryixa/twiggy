@@ -1,4 +1,4 @@
-# Twiggy Genie
+# Currie
 
 Guardrail-enforced AI food ordering powered by a **Go 1.25 Commerce API + Remote Streamable HTTP MCP Server (`/mcp`)** and a **Next.js App Router Genie workbench** (`@ai-sdk/mcp`), built for **India AI Open — Round 2 (AI Engineer Build)**.
 
@@ -36,11 +36,11 @@ Guardrail-enforced AI food ordering powered by a **Go 1.25 Commerce API + Remote
 
 ## Live URLs
 
-- **Web App**: https://twiggy-genie-ochre-five.vercel.app
-- **Backend API**: https://twiggy-api.livelysky-f9d2d923.southeastasia.azurecontainerapps.io
-- **Remote MCP Endpoint**: `https://twiggy-api.livelysky-f9d2d923.southeastasia.azurecontainerapps.io/mcp`
-- **Eval Token Endpoint**: `https://twiggy-api.livelysky-f9d2d923.southeastasia.azurecontainerapps.io/api/eval/token`
-- **Health Check**: https://twiggy-api.livelysky-f9d2d923.southeastasia.azurecontainerapps.io/health
+- **Web App**: https://twiggy-five-opal.vercel.app
+- **Backend API**: https://currie-api.victoriouspebble-462544f9.centralindia.azurecontainerapps.io
+- **Remote MCP Endpoint**: `https://currie-api.victoriouspebble-462544f9.centralindia.azurecontainerapps.io/mcp`
+- **Eval Token Endpoint**: `https://currie-api.victoriouspebble-462544f9.centralindia.azurecontainerapps.io/api/eval/token`
+- **Health Check**: https://currie-api.victoriouspebble-462544f9.centralindia.azurecontainerapps.io/health
 
 ## Local Setup
 
@@ -79,26 +79,26 @@ cd frontend && npm run build && npm run lint
 Mint an isolated user token with `POST /api/eval/token` (`budget` optional, `non-veg` normalized to `nonveg`, allergen synonyms normalized):
 
 ```bash
-curl -s -X POST https://twiggy-api.livelysky-f9d2d923.southeastasia.azurecontainerapps.io/api/eval/token \
+curl -s -X POST https://currie-api.victoriouspebble-462544f9.centralindia.azurecontainerapps.io/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
 ### MCP Inspector
 - **Transport**: `Streamable HTTP`
-- **URL**: `https://twiggy-api.livelysky-f9d2d923.southeastasia.azurecontainerapps.io/mcp`
+- **URL**: `https://currie-api.victoriouspebble-462544f9.centralindia.azurecontainerapps.io/mcp`
 - **Header**: `Authorization: Bearer <TOKEN>`
 
 ### Claude Desktop (`claude_desktop_config.json`)
 ```json
 {
   "mcpServers": {
-    "twiggy-genie": {
+    "currie": {
       "command": "npx",
       "args": [
         "-y",
         "mcp-remote",
-        "https://twiggy-api.livelysky-f9d2d923.southeastasia.azurecontainerapps.io/mcp",
+        "https://currie-api.victoriouspebble-462544f9.centralindia.azurecontainerapps.io/mcp",
         "--header",
         "Authorization: Bearer <TOKEN>"
       ]
@@ -111,8 +111,8 @@ curl -s -X POST https://twiggy-api.livelysky-f9d2d923.southeastasia.azurecontain
 ```json
 {
   "mcpServers": {
-    "twiggy-genie": {
-      "url": "https://twiggy-api.livelysky-f9d2d923.southeastasia.azurecontainerapps.io/mcp",
+    "currie": {
+      "url": "https://currie-api.victoriouspebble-462544f9.centralindia.azurecontainerapps.io/mcp",
       "headers": {
         "Authorization": "Bearer <TOKEN>"
       }
@@ -126,7 +126,7 @@ curl -s -X POST https://twiggy-api.livelysky-f9d2d923.southeastasia.azurecontain
 Run from repo root or `frontend/` (uses the exact shared prompt in [`frontend/lib/genie-prompt.ts`](frontend/lib/genie-prompt.ts) and model factory in [`frontend/lib/llm.ts`](frontend/lib/llm.ts)):
 
 ```bash
-BACKEND_URL=https://twiggy-api.livelysky-f9d2d923.southeastasia.azurecontainerapps.io \
+BACKEND_URL=https://currie-api.victoriouspebble-462544f9.centralindia.azurecontainerapps.io \
   npm run eval -- --limit=40 --concurrency=2 --delay-ms=400
 ```
 
